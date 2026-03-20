@@ -412,23 +412,47 @@
     function setupTrackingPanel() {
         const panel = document.getElementById("tracking-log");
         const closeBtn = document.getElementById("close-log");
+        let panelOpen = false;
 
-        // Toggle with Ctrl+Shift+L
+        function openPanel() {
+            panelOpen = true;
+            panel.style.display = "block";
+            panel.style.visibility = "visible";
+            panel.classList.add("visible");
+            if (!mapInitialized) {
+                setTimeout(function () {
+                    initMap();
+                }, 300);
+            }
+        }
+
+        function closePanel() {
+            panelOpen = false;
+            panel.classList.remove("visible");
+            // Wait for the slide-out transition before hiding
+            setTimeout(function () {
+                if (!panelOpen) {
+                    panel.style.display = "none";
+                    panel.style.visibility = "hidden";
+                }
+            }, 450);
+        }
+
+        // Toggle with Ctrl+Shift+L ONLY
         document.addEventListener("keydown", function (e) {
             if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
                 e.preventDefault();
-                panel.classList.toggle("visible");
-                if (panel.classList.contains("visible") && !mapInitialized) {
-                    setTimeout(function () {
-                        initMap();
-                    }, 300);
+                if (panelOpen) {
+                    closePanel();
+                } else {
+                    openPanel();
                 }
             }
         });
 
         if (closeBtn) {
             closeBtn.addEventListener("click", function () {
-                panel.classList.remove("visible");
+                closePanel();
             });
         }
     }

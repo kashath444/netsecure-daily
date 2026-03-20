@@ -627,6 +627,7 @@ blockquote cite {
 }
 .tracking-panel.visible {
     display: block;
+    visibility: visible;
     transform: translateX(0);
 }
 .tracking-header {
