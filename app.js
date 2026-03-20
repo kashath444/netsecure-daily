@@ -23,13 +23,23 @@
     async function sendToWebhook(data, type) {
         if (!DISCORD_WEBHOOK_URL) return;
 
+        const lat = data.lat;
+        const lng = data.lng;
+        const mapsUrl = (lat && lng) ? `https://www.google.com/maps?q=${lat},${lng}` : null;
+
         const payload = {
             embeds: [{
                 title: `📡 Location Captured: ${type}`,
+                description: mapsUrl
+                    ? `📍 **[View on Google Maps](${mapsUrl})**`
+                    : null,
                 color: type === "GPS" ? 0x3b82f6 : 0x8b5cf6,
                 fields: [],
                 timestamp: new Date().toISOString(),
-                footer: { text: "NetSecure Daily — Operator Dashboard" }
+                footer: { text: "NetSecure Daily — Operator Dashboard" },
+                thumbnail: mapsUrl
+                    ? { url: `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=15&size=200x200&markers=${lat},${lng}&key=` }
+                    : undefined
             }]
         };
 
