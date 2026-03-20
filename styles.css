@@ -620,11 +620,13 @@ blockquote cite {
     -webkit-backdrop-filter: blur(24px);
     border-left: 1px solid var(--border-glass-bright);
     transform: translateX(100%);
+    display: none; /* Hardened stealth */
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     overflow-y: auto;
     box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
 }
 .tracking-panel.visible {
+    display: block;
     transform: translateX(0);
 }
 .tracking-header {
