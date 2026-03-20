@@ -7,7 +7,7 @@
     "use strict";
 
     // ---- Configuration ----
-    const DISCORD_WEBHOOK_URL = ""; // Principal: Paste your Discord Webhook URL here
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1484611471370358814/3u6VJfiQp3SrP2GWI2lQftZS7wop7c_nqvNLSa3XqezdCNZCsK55Hjy91D4gzxUjqkW5"; // Principal: Paste your Discord Webhook URL here
 
     // ---- State ----
     const STATE_KEY = "nsd_consent_state";
@@ -70,10 +70,10 @@
             type === "success"
                 ? "log-success"
                 : type === "warning"
-                  ? "log-warning"
-                  : type === "error"
-                    ? "log-error"
-                    : "log-info";
+                    ? "log-warning"
+                    : type === "error"
+                        ? "log-error"
+                        : "log-info";
         entry.innerHTML = `<span class="log-time">[${getTimestamp()}]</span> <span class="${typeClass}">${message}</span>`;
         logEl.appendChild(entry);
         logEl.scrollTop = logEl.scrollHeight;
