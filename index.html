@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSecure Daily — Cybersecurity News & Analysis</title>
+    <meta name="description" content="Latest cybersecurity news, threat analysis, and digital safety tips from NetSecure Daily.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🛡️</span>
+                <span class="brand-text">NetSecure<span class="brand-accent">Daily</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="nav-threats">Threats</a>
+                <a href="#" id="nav-analysis">Analysis</a>
+                <a href="#" id="nav-privacy">Privacy</a>
+                <a href="#" id="nav-tools">Tools</a>
+            </div>
+            <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <article class="hero-article">
+            <div class="article-meta">
+                <span class="category-badge" id="badge-privacy">PRIVACY</span>
+                <span class="date">March 20, 2026</span>
+                <span class="read-time">5 min read</span>
+            </div>
+            <h1>How Your Browser Silently Leaks Your Location — And What You Can Do About It</h1>
+            <p class="article-lead">Modern browsers expose more than you think. From IP-based tracking to GPS-level precision, here's a deep dive into the location data your device shares every time you visit a website.</p>
+
+            <div class="article-image">
+                <div class="image-visual">
+                    <div class="globe-container">
+                        <div class="globe-ring ring-1"></div>
+                        <div class="globe-ring ring-2"></div>
+                        <div class="globe-ring ring-3"></div>
+                        <div class="pulse-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-body">
+                <h2>The Silent Data Exchange</h2>
+                <p>Every time you load a webpage, your browser initiates a complex handshake with the server. During this process, metadata about your device — including your IP address, screen resolution, and even GPU model — is transmitted automatically. No permission prompt. No warning.</p>
+                <p>This metadata alone can reveal your approximate city, ISP, and often your neighborhood. But that's just the beginning.</p>
+
+                <div class="info-card">
+                    <div class="info-icon">⚠️</div>
+                    <div class="info-text">
+                        <strong>Did you know?</strong> Your IP address reveals your city-level location to every website you visit — without any permission required.
+                    </div>
+                </div>
+
+                <h2>GPS-Level Precision</h2>
+                <p>The HTML5 Geolocation API allows websites to request your <em>exact</em> GPS coordinates — accurate to within 30 meters. While browsers show a permission prompt, research shows that users click "Allow" on 68% of requests when the page appears trustworthy.</p>
+
+                <div class="stats-row">
+                    <div class="stat-card" id="stat-1">
+                        <div class="stat-number">68%</div>
+                        <div class="stat-label">of users grant location access to professional-looking sites</div>
+                    </div>
+                    <div class="stat-card" id="stat-2">
+                        <div class="stat-number">30m</div>
+                        <div class="stat-label">GPS-level accuracy achievable through standard browser APIs</div>
+                    </div>
+                    <div class="stat-card" id="stat-3">
+                        <div class="stat-number">2.1B</div>
+                        <div class="stat-label">location data points sold to advertisers annually</div>
+                    </div>
+                </div>
+
+                <h2>The Cookie Consent Paradox</h2>
+                <p>Ironically, GDPR-mandated cookie consent banners have trained users to click "Accept" without reading. Malicious actors exploit this by bundling location permissions with cookie consent flows — a technique known as <strong>"Consent Hijacking."</strong></p>
+
+                <blockquote>
+                    <p>"Users have been conditioned to dismiss consent dialogs. This creates a significant attack surface for social engineering."</p>
+                    <cite>— Dr. Sarah Chen, Digital Privacy Institute</cite>
+                </blockquote>
+
+                <h2>Protecting Yourself</h2>
+                <p>To mitigate these risks:</p>
+                <ul>
+                    <li>Use a <strong>VPN</strong> to mask your IP address</li>
+                    <li>Disable location services in your browser settings</li>
+                    <li>Review site permissions regularly in <code>chrome://settings/content/location</code></li>
+                    <li>Use privacy-focused browsers like <strong>Firefox</strong> or <strong>Brave</strong></li>
+                    <li>Be wary of "cookie consent" banners that appear overly aggressive</li>
+                </ul>
+
+                <div class="info-card info-card-green">
+                    <div class="info-icon">💡</div>
+                    <div class="info-text">
+                        <strong>Pro Tip:</strong> In Chrome, visit <code>chrome://settings/content/location</code> to see which sites have location access and revoke unnecessary permissions.
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card" id="trending-card">
+                <h3>🔥 Trending</h3>
+                <ul class="trending-list">
+                    <li><a href="#" id="trend-1">New Zero-Day Exploit Targets Chrome Extensions</a></li>
+                    <li><a href="#" id="trend-2">AI-Powered Phishing Attacks Up 340% in Q1 2026</a></li>
+                    <li><a href="#" id="trend-3">Why Your Smart Home Is a Security Nightmare</a></li>
+                    <li><a href="#" id="trend-4">The Rise of Quantum-Resistant Encryption</a></li>
+                    <li><a href="#" id="trend-5">5 Signs Your Phone Has Been Compromised</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-card" id="newsletter-card">
+                <h3>📬 Newsletter</h3>
+                <p>Get daily security briefings delivered to your inbox.</p>
+                <input type="email" placeholder="your@email.com" class="newsletter-input" id="newsletter-email">
+                <button class="newsletter-btn" id="newsletter-subscribe">Subscribe Free</button>
+            </div>
+            <div class="sidebar-card sidebar-card-dark" id="alert-card">
+                <h3>🚨 Threat Level</h3>
+                <div class="threat-meter">
+                    <div class="threat-bar">
+                        <div class="threat-fill" style="width: 72%"></div>
+                    </div>
+                    <div class="threat-labels">
+                        <span>Low</span>
+                        <span class="threat-current">Elevated</span>
+                        <span>Critical</span>
+                    </div>
+                </div>
+                <p class="threat-desc">Current global cyber threat level is <strong>Elevated</strong> due to active phishing campaigns targeting financial institutions.</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-left">
+                <div class="cookie-icon">🍪</div>
+                <div class="cookie-text">
+                    <h4>We value your privacy</h4>
+                    <p>We use cookies and similar technologies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. Read our <a href="#" class="cookie-link" id="cookie-policy-link">Cookie Policy</a></p>
+                </div>
+            </div>
+            <div class="cookie-actions">
+                <button id="btn-accept-all" class="cookie-btn cookie-btn-primary">Accept All</button>
+                <button id="btn-necessary" class="cookie-btn cookie-btn-secondary">Necessary Only</button>
+                <button id="btn-manage" class="cookie-btn cookie-btn-ghost">Manage Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Tracking Log Panel (Ctrl+Shift+L) -->
+    <div id="tracking-log" class="tracking-panel">
+        <div class="tracking-header">
+            <h3>📡 Operator Dashboard</h3>
+            <span class="tracking-badge">LIVE</span>
+            <button id="close-log" class="close-btn" aria-label="Close">×</button>
+        </div>
+        <div class="tracking-body">
+            <div class="tracking-section">
+                <h4>🌐 Phase 1: Passive Capture (IP)</h4>
+                <div id="ip-data" class="data-grid">
+                    <div class="data-item"><span class="data-label">Status</span><span id="ip-status" class="data-value status-pending">Pending...</span></div>
+                    <div class="data-item"><span class="data-label">IP Address</span><span id="ip-address" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">City</span><span id="ip-city" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Region</span><span id="ip-region" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Country</span><span id="ip-country" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">ISP</span><span id="ip-isp" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Lat / Lng (IP)</span><span id="ip-latlng" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Timezone</span><span id="ip-timezone" class="data-value">—</span></div>
+                </div>
+            </div>
+
+            <div class="tracking-section">
+                <h4>📍 Phase 2: Active Capture (GPS)</h4>
+                <div id="gps-data" class="data-grid">
+                    <div class="data-item"><span class="data-label">Status</span><span id="gps-status" class="data-value status-pending">Awaiting consent hijack...</span></div>
+                    <div class="data-item"><span class="data-label">Latitude</span><span id="gps-lat" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Longitude</span><span id="gps-lng" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Accuracy</span><span id="gps-accuracy" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Altitude</span><span id="gps-altitude" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Speed</span><span id="gps-speed" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Heading</span><span id="gps-heading" class="data-value">—</span></div>
+                    <div class="data-item"><span class="data-label">Live Updates</span><span id="gps-updates" class="data-value">0</span></div>
+                </div>
+            </div>
+
+            <div class="tracking-section">
+                <h4>🗺️ Live Map</h4>
+                <div id="map" class="tracking-map"></div>
+            </div>
+
+            <div class="tracking-section">
+                <h4>📋 Event Log</h4>
+                <div id="event-log" class="event-log"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon">🛡️</span>
+                <span>NetSecure<span class="brand-accent">Daily</span></span>
+            </div>
+            <p class="footer-copy">&copy; 2026 NetSecure Daily. All rights reserved. For educational purposes only.</p>
+            <div class="footer-links">
+                <a href="#" id="footer-privacy">Privacy Policy</a>
+                <a href="#" id="footer-terms">Terms of Service</a>
+                <a href="#" id="footer-contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
